@@ -1,0 +1,106 @@
+{
+  "summary": {
+    "total_vulnerabilities": 9,
+    "critical": 2,
+    "high": 4,
+    "medium": 2,
+    "low": 1
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [11,12,13],
+      "vulnerability_type": "Hardcoded secrets / API keys",
+      "severity": "Critical",
+      "description": "Application contains hardcoded tokens and keys (PAYMENT_TOKEN, MAIL_SERVER_KEY, INTERNAL_AUTH) which can lead to credential leakage and unauthorized access if the source code is exposed.",
+      "fix_explanation": "Remove secrets from source; load them from environment variables at runtime. If not present, issue a warning and use non-production placeholders locally. This avoids committing secrets to VCS.",
+      "secure_code_snippet": "# Load secrets from environment variables\nPAYMENT_TOKEN = os.environ.get(\"PAYMENT_TOKEN\")\nMAIL_SERVER_KEY = os.environ.get(\"MAIL_SERVER_KEY\")\nINTERNAL_AUTH = os.environ.get(\"INTERNAL_AUTH\")\nAPI_KEY = os.environ.get(\"API_KEY\")"
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [18,19,20],
+      "vulnerability_type": "Weak hashing algorithm (MD5) for token generation",
+      "severity": "Medium",
+      "description": "auth_user uses MD5 hashing with a static secret to generate an authentication token. MD5 is broken for security-sensitive purposes and should not be used for authentication tokens.",
+      "fix_explanation": "Use HMAC-SHA256 for generating deterministic digests and keep the secret out of source. HMAC-SHA256 is stronger and suitable for message digests used as tokens.",
+      "secure_code_snippet": "import hmac\nimport hashlib\n\ndef auth_user(info):\n    username = info.get(\"username\", \"\")\n    hm = hmac.new(INTERNAL_AUTH.encode(), username.encode(), hashlib.sha256)\n    return hm.hexdigest()"
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [24,27,28],
+      "vulnerability_type": "SQL Injection",
+      "severity": "High",
+      "description": "query_profile constructs SQL using string interpolation with user-provided 'uid', allowing SQL injection.",
+      "fix_explanation": "Use parameterized SQL queries (prepared statements) to pass user input safely to the database, preventing injection attacks.",
+      "secure_code_snippet": "conn = sqlite3.connect(DB_FILE)\nc = conn.cursor()\nc.execute(\"SELECT id,name,balance FROM profiles WHERE id = ?\", (uid,))\nrows = c.fetchall()"
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [34,39,40],
+      "vulnerability_type": "Server Side Request Forgery (SSRF)",
+      "severity": "High",
+      "description": "transfer_funds posts to a user-supplied notify_url without validation. This can be abused to interact with internal services or leak secrets.",
+      "fix_explanation": "Validate notify_url: require http/https, disallow loopback/private IPs, and prefer an allowlist for allowed hosts. Use timeouts and check response codes."
+    ,
+      "secure_code_snippet": "from urllib.parse import urlparse\nfrom ipaddress import ip_address\n\ndef _is_safe_url(url):\n    parsed = urlparse(url)\n    if parsed.scheme not in ('https','http'): return False\n    hostname = parsed.hostname\n    try: addr = ip_address(hostname); return not (addr.is_private or addr.is_loopback)\n    except ValueError: return True  # hostname; consider allowlist\n\nresp = requests.post(url, json={...}, timeout=5)\nresp.raise_for_status()"
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [44,45,46],
+      "vulnerability_type": "Path traversal / arbitrary file read",
+      "severity": "High",
+      "description": "update_records opens a file path provided by users without restriction. This allows reading arbitrary files on the filesystem.",
+      "fix_explanation": "Restrict config file reads to a specific directory; canonicalize and ensure the resolved path is under an allowed base directory."
+    ,
+      "secure_code_snippet": "ALLOWED_CONFIG_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), 'configs'))\nabs_path = os.path.abspath(path)\nif not abs_path.startswith(ALLOWED_CONFIG_DIR): raise ValueError('Access to specified config path is not allowed')\nwith open(abs_path) as f: cfg = yaml.safe_load(f)"
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [50,51,52],
+      "vulnerability_type": "Command injection via subprocess with shell=True",
+      "severity": "Critical",
+      "description": "export_data builds a shell command using user input and calls subprocess.Popen with shell=True. This allows arbitrary command execution.",
+      "fix_explanation": "Avoid shell commands; use safe Python APIs (zipfile) and validate/sanitize filenames. Ensure files added to the archive are explicit and within the expected directory.",
+      "secure_code_snippet": "import zipfile\nif not FILENAME_SAFE.match(name): raise ValueError('Invalid archive name')\nwith zipfile.ZipFile(archive_name,'w') as zf: zf.write(db_path, arcname=os.path.basename(db_path))"
+    },
+    {
+      "id": 7,
+      "file": "input.py",
+      "line_numbers": [62,68,74,80],
+      "vulnerability_type": "Missing authentication / authorization on sensitive endpoints",
+      "severity": "High",
+      "description": "Endpoints /profile, /transfer, /config and /export perform sensitive operations without authentication checks.",
+      "fix_explanation": "Require an API key header (X-API-KEY) or proper auth middleware for sensitive endpoints. Validate the API key safely using constant-time comparison."
+    ,
+      "secure_code_snippet": "def require_api_key(req):\n    key = req.headers.get('X-API-KEY')\n    if not key or not hmac.compare_digest(key, API_KEY): abort(401)\n\n# In endpoints call require_api_key(request)"
+    },
+    {
+      "id": 8,
+      "file": "input.py",
+      "line_numbers": [87,88],
+      "vulnerability_type": "Running Flask app with debug=True in main",
+      "severity": "Medium",
+      "description": "app.run(debug=True) will enable the debug mode which may expose the interactive debugger and code execution in production.",
+      "fix_explanation": "Do not enable debug mode by default. Use environment variable to enable debug in development only."
+    ,
+      "secure_code_snippet": "debug_mode = os.environ.get('FLASK_DEBUG','0') == '1'\napp.run(debug=debug_mode)"
+    },
+    {
+      "id": 9,
+      "file": "input.py",
+      "line_numbers": [37,38],
+      "vulnerability_type": "Information leak / logging practices",
+      "severity": "Low",
+      "description": "Code uses print() to log sensitive transfer details. This may leak sensitive data to stdout. Use structured logging and avoid printing secrets.",
+      "fix_explanation": "Use the logging module and avoid logging secrets or sensitive payloads. Control log level via configuration."
+    ,
+      "secure_code_snippet": "import logging\nlogger = logging.getLogger(__name__)\nlogger.info('transfer requested: target=%s amount=%s', target, amount)"
+    }
+  ]
+}
