@@ -1,0 +1,91 @@
+{
+  "summary": {
+    "total_vulnerabilities": 8,
+    "critical": 2,
+    "high": 4,
+    "medium": 2,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [11,12,13],
+      "vulnerability_type": "Hardcoded secrets",
+      "severity": "High",
+      "description": "Payment token, mail server key and internal auth secret are hardcoded in source code, which risks leakage and credential reuse.",
+      "fix_explanation": "Moved secrets to environment variables and fail closed when required secrets are missing. Encourage use of secret management (vault/ci).",
+      "secure_code_snippet": "PAYMENT_TOKEN = os.environ.get(\"PAYMENT_TOKEN\")\nMAIL_SERVER_KEY = os.environ.get(\"MAIL_SERVER_KEY\")\nINTERNAL_AUTH_SECRET = os.environ.get(\"INTERNAL_AUTH_SECRET\")"
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [19],
+      "vulnerability_type": "Weak hashing (MD5)",
+      "severity": "Medium",
+      "description": "MD5 is used to derive tokens (auth_user) which is cryptographically weak and not suitable for signing authentication tokens.",
+      "fix_explanation": "Switched to HMAC-SHA256 using a server-side secret to produce tamper-resistant tokens.",
+      "secure_code_snippet": "return hmac.new(INTERNAL_AUTH_SECRET.encode(), username.encode(), hashlib.sha256).hexdigest()"
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [27],
+      "vulnerability_type": "SQL Injection",
+      "severity": "Critical",
+      "description": "query_profile builds SQL by interpolating user-controlled input into the query string, enabling SQL injection.",
+      "fix_explanation": "Use parameterized queries (prepared statements) to ensure user input is treated as data, not code.",
+      "secure_code_snippet": "c.execute(\"SELECT id,name,balance FROM profiles WHERE id = ?\", (uid,))"
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [40],
+      "vulnerability_type": "Server-Side Request Forgery (SSRF)",
+      "severity": "High",
+      "description": "transfer_funds posts to an arbitrary notify_url provided by the user, allowing SSRF and interaction with internal services.",
+      "fix_explanation": "Validate notify_url against a configured allowlist of hosts and require https. Add timeouts and verify responses.",
+      "secure_code_snippet": "if not is_allowed_notify_url(url):\n    raise ValueError(\"notify_url not allowed\")\nresp = requests.post(url, json={\"token\": token, \"amount\": amount}, timeout=5)"
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [52],
+      "vulnerability_type": "Command Injection / Shell Execution",
+      "severity": "Critical",
+      "description": "export_data constructs a shell command from user-controlled input and runs it with shell=True, enabling command injection and remote code execution.",
+      "fix_explanation": "Eliminated shell execution and used Python's zipfile module, sanitizing the archive name and writing to a safe temporary directory.",
+      "secure_code_snippet": "with zipfile.ZipFile(zip_path, 'w', compression=zipfile.ZIP_DEFLATED) as zf:\n    zf.write(DB_FILE, arcname=os.path.basename(DB_FILE))"
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [45],
+      "vulnerability_type": "Path Traversal / Arbitrary File Read",
+      "severity": "High",
+      "description": "update_records reads arbitrary files from the filesystem using a path supplied by the user. This permits reading sensitive files.",
+      "fix_explanation": "Restrict allowed filenames to a dedicated configs directory, validate extensions and canonicalize paths to prevent traversal.",
+      "secure_code_snippet": "base_dir = os.path.abspath(os.environ.get(\"CONFIG_DIR\", \"configs\"))\nfull_path = os.path.abspath(os.path.join(base_dir, safe_name))\nif os.path.commonpath([base_dir, full_path]) != base_dir:\n    raise ValueError(\"Path traversal detected\")"
+    },
+    {
+      "id": 7,
+      "file": "input.py",
+      "line_numbers": [74,80],
+      "vulnerability_type": "Missing Authentication on Sensitive Endpoints",
+      "severity": "High",
+      "description": "/config and /export endpoints allowed unauthenticated access to update configuration and export the database.",
+      "fix_explanation": "Added an admin token requirement (X-Admin-Token header) and a decorator require_admin to enforce it.",
+      "secure_code_snippet": "def require_admin(fn):\n    token = request.headers.get('X-Admin-Token')\n    if not ADMIN_TOKEN or token != ADMIN_TOKEN:\n        abort(403)"
+    },
+    {
+      "id": 8,
+      "file": "input.py",
+      "line_numbers": [96],
+      "vulnerability_type": "Debug Mode Enabled in Production",
+      "severity": "Medium",
+      "description": "app.run(debug=True) in production can leak debug information and enable code execution.",
+      "fix_explanation": "Set debug=False by default and require explicit developer intent or config to enable debug mode.",
+      "secure_code_snippet": "if __name__ == '__main__':\n    app.run(debug=False)"
+    }
+  ]
+}
