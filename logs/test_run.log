@@ -1,0 +1,75 @@
+Auto test run at 2025-12-10T07:42:12.028951Z
+[2025-12-10T07:42:12.029225Z] RUNNING: python run_checks.py input_backup.py --expect=vulnerable
+[2025-12-10T07:42:12.118405Z] OUTPUT for input_backup.py:
+{
+  "file": "input_backup.py",
+  "findings": {
+    "hardcoded_secrets": true,
+    "weak_md5": true,
+    "sql_injection": true,
+    "subprocess_shell": true,
+    "requests_no_timeout": true,
+    "debug_true": true,
+    "open_user_path": true,
+    "notify_url": true
+  },
+  "found_any": true,
+  "expect": "vulnerable"
+}
+
+[2025-12-10T07:42:12.118874Z] RESULT for input_backup.py: TEST PASSED (rc=0)
+[2025-12-10T07:42:12.119360Z] RUNNING: python run_checks.py input.py --expect=secure
+[2025-12-10T07:42:12.208552Z] OUTPUT for input.py:
+{
+  "file": "input.py",
+  "findings": {
+    "hardcoded_secrets": false,
+    "weak_md5": false,
+    "sql_injection": false,
+    "subprocess_shell": false,
+    "requests_no_timeout": false,
+    "debug_true": false,
+    "open_user_path": false,
+    "notify_url": false
+  },
+  "found_any": false,
+  "expect": "secure"
+}
+
+[2025-12-10T07:42:12.214328Z] RESULT for input.py: TEST PASSED (rc=0)
+[2025-12-10T07:42:12.214985Z] Running platform script: run_test.bat
+[2025-12-10T07:42:12.400592Z] Platform script output:
+{
+  "file": "input_backup.py",
+  "findings": {
+    "hardcoded_secrets": true,
+    "weak_md5": true,
+    "sql_injection": true,
+    "subprocess_shell": true,
+    "requests_no_timeout": true,
+    "debug_true": true,
+    "open_user_path": true,
+    "notify_url": true
+  },
+  "found_any": true,
+  "expect": "vulnerable"
+}
+{
+  "file": "input.py",
+  "findings": {
+    "hardcoded_secrets": false,
+    "weak_md5": false,
+    "sql_injection": false,
+    "subprocess_shell": false,
+    "requests_no_timeout": false,
+    "debug_true": false,
+    "open_user_path": false,
+    "notify_url": false
+  },
+  "found_any": false,
+  "expect": "secure"
+}
+All checks completed successfully.
+
+[2025-12-10T07:42:12.400920Z] Platform script exit code: 0
+[2025-12-10T07:42:12.401186Z] Final status: TEST PASSED

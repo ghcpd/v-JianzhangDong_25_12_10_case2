@@ -1,0 +1,81 @@
+{
+  "summary": {
+    "total_vulnerabilities": 7,
+    "critical": 3,
+    "high": 3,
+    "medium": 1,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [11,12,13],
+      "vulnerability_type": "Hardcoded secrets",
+      "severity": "High",
+      "description": "API keys and secrets (PAYMENT_TOKEN, MAIL_SERVER_KEY, INTERNAL_AUTH) are hardcoded in the source code.",
+      "fix_explanation": "Move secrets to environment variables and fail fast if required secrets are missing. Do not store secrets in source control.",
+      "secure_code_snippet": "PAYMENT_TOKEN = os.environ.get(\"PAYMENT_TOKEN\")\nMAIL_SERVER_KEY = os.environ.get(\"MAIL_SERVER_KEY\")\nINTERNAL_AUTH_SECRET = os.environ.get(\"INTERNAL_AUTH_SECRET\")"
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [24,25,26,27,28,29,30,31],
+      "vulnerability_type": "SQL Injection",
+      "severity": "Critical",
+      "description": "The SQL query is constructed using string interpolation with user input, allowing SQL injection.",
+      "fix_explanation": "Validate input (cast to integer where applicable) and use parameterized SQL queries (placeholders).",
+      "secure_code_snippet": "c.execute(\"SELECT id,name,balance FROM profiles WHERE id = ?\", (uid_int,))"
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [18,19,20,21],
+      "vulnerability_type": "Weak Hashing (MD5)",
+      "severity": "Medium",
+      "description": "MD5 is used to hash authentication material which is cryptographically weak and not suitable for tokens.",
+      "fix_explanation": "Use HMAC with SHA256 for token generation and verify that a server-side secret drives the HMAC.",
+      "secure_code_snippet": "digest = hmac.new(INTERNAL_AUTH_SECRET.encode(), username.encode(), hashlib.sha256).hexdigest()"
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [34,35,36,37,38,39,40,41],
+      "vulnerability_type": "SSRF / Unsafe HTTP call",
+      "severity": "High",
+      "description": "notify_url comes from user input and is used directly in requests.post without validation or timeout, allowing SSRF and slow requests.",
+      "fix_explanation": "Validate notify_url to ensure proper scheme and disallow localhost/private hostnames; use timeouts and headers and handle exceptions.",
+      "secure_code_snippet": "if not is_safe_url(url): raise ValueError('Invalid notify_url')\nresp = requests.post(url, json={\"amount\": amount}, headers=headers, timeout=5)"
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [44,45,46,47,74,75,76,77],
+      "vulnerability_type": "Path traversal / Arbitrary file read",
+      "severity": "High",
+      "description": "update_records opens a path from user input directly which can be abused to read files outside intended configuration directory.",
+      "fix_explanation": "Restrict config file reads to a configured base directory and resolve and validate paths to prevent traversal.",
+      "secure_code_snippet": "base = Path(CONFIG_DIR).resolve()\ncandidate = (base / Path(path)).resolve()\nif not str(candidate).startswith(str(base)): raise ValueError('Invalid configuration path')\nwith candidate.open() as f: cfg = yaml.safe_load(f)"
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [50,51,52,53,80,81,82,83,84],
+      "vulnerability_type": "Command Injection (shell=True)",
+      "severity": "Critical",
+      "description": "export_data uses subprocess.Popen with shell=True and interpolates a filename that can contain shell metacharacters, allowing command execution.",
+      "fix_explanation": "Do not invoke shell commands; use Python's zipfile module and sanitize filenames to avoid shell and path traversal attacks.",
+      "secure_code_snippet": "safe_name = NAME_SANITIZE_REGEX.sub(\"\", name or \"export\")\nwith zipfile.ZipFile(zip_path, 'w', compression=zipfile.ZIP_DEFLATED) as zf:\n    zf.write(db_path, arcname=db_path.name)"
+    },
+    {
+      "id": 7,
+      "file": "input.py",
+      "line_numbers": [87,88],
+      "vulnerability_type": "Debug mode enabled",
+      "severity": "Critical",
+      "description": "The Flask app is started with debug=True which enables the Werkzeug debugger allowing remote code execution if exposed.",
+      "fix_explanation": "Do not enable debug mode in production; control debug via environment variable and default to False.",
+      "secure_code_snippet": "app.run(debug=os.environ.get(\"FLASK_DEBUG\", \"False\") == \"True\")"
+    }
+  ]
+}
