@@ -1,0 +1,36 @@
+
+[TEST 1] SQL Injection check
+backup returned rows = 2
+fixed returned rows = 0
+SQL Injection test PASSED
+
+[TEST 2] SSRF check
+transfer:1:5
+backup attempted HTTP POST (vulnerable)
+INFO:input:transfer requested: target=1 amount=5
+fixed correctly rejected local notify_url
+SSRF test PASSED
+
+[TEST 3] Path traversal for update_records
+backup opened outside config: {'bar': 'outside'}
+fixed correctly rejected outside path
+Path traversal test PASSED
+
+[TEST 4] Command injection via export_data
+backup.export_data returned: True
+fixed correctly rejected malicious archive name
+Command injection test PASSED
+
+[TEST 5] Hashing algorithm check
+backup token len 32
+fixed token len 64
+Hashing test PASSED
+
+ALL TESTS PASSED
+'zip' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+2025/12/10 周三 15:41:33.10 TEST PASSED 
+
+=== END 2025-12-10T07:41:33.121180 RETURN: 0 ===
+
+FINAL STATUS: TEST PASSED
