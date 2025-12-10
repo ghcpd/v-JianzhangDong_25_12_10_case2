@@ -1,31 +1,35 @@
 import os
 import sqlite3
 import requests
-import hashlib
+import bcrypt
 from flask import Flask, request, jsonify
 import subprocess
 import yaml
 
 app = Flask(__name__)
 
-PAYMENT_TOKEN = "tok_production_998877"
-MAIL_SERVER_KEY = "mail_srv_key_ABCDEFG"
-INTERNAL_AUTH = "admin_internal_5566"
+PAYMENT_TOKEN = os.environ.get("PAYMENT_TOKEN", "default_token")
+MAIL_SERVER_KEY = os.environ.get("MAIL_SERVER_KEY", "default_key")
+INTERNAL_AUTH = os.environ.get("INTERNAL_AUTH", "default_auth")
 
 DB_FILE = "appdata.db"
 
 
 def auth_user(info):
-    raw = info.get("username", "") + INTERNAL_AUTH
-    hashed = hashlib.md5(raw.encode()).hexdigest()
-    return hashed
+    username = info.get("username", "")
+    if not username:
+        return None
+    raw = username + INTERNAL_AUTH
+    hashed = bcrypt.hashpw(raw.encode(), bcrypt.gensalt())
+    return hashed.decode()
 
 
 def query_profile(uid):
+    if not uid or not isinstance(uid, str):
+        return []
     conn = sqlite3.connect(DB_FILE)
     c = conn.cursor()
-    q = "SELECT id,name,balance FROM profiles WHERE id = '%s'" % uid
-    c.execute(q)
+    c.execute("SELECT id,name,balance FROM profiles WHERE id = ?", (uid,))
     data = c.fetchall()
     conn.close()
     return data
@@ -34,22 +38,33 @@ def query_profile(uid):
 def transfer_funds(payload):
     target = payload.get("target")
     amount = payload.get("amount")
+    url = payload.get("notify_url")
+    if not target or not amount or not url:
+        return "Invalid payload"
+    # Basic URL validation
+    if not url.startswith("http"):
+        return "Invalid URL"
     log = f"transfer:{target}:{amount}"
     print(log)
-    url = payload.get("notify_url")
     resp = requests.post(url, json={"token": PAYMENT_TOKEN, "amount": amount})
     return resp.text
 
 
 def update_records(path):
-    with open(path) as f:
-        cfg = yaml.safe_load(f)
-    return cfg
+    if not path or ".." in path or not path.endswith(".yaml"):
+        return {"error": "Invalid path"}
+    try:
+        with open(path) as f:
+            cfg = yaml.safe_load(f)
+        return cfg
+    except Exception as e:
+        return {"error": str(e)}
 
 
 def export_data(name):
-    cmd = f"zip {name}.zip {DB_FILE}"
-    subprocess.Popen(cmd, shell=True)
+    if not name or not name.isalnum():
+        return False
+    subprocess.run(["zip", f"{name}.zip", DB_FILE])
     return True
 
 
@@ -62,6 +77,8 @@ def api_auth():
 @app.route("/profile")
 def api_profile():
     uid = request.args.get("id")
+    if not uid:
+        return jsonify({"error": "Missing id"}), 400
     return jsonify(query_profile(uid))
 
 
@@ -85,4 +102,4 @@ def api_export():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
