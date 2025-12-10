@@ -1,0 +1,71 @@
+{
+  "summary": {
+    "total_vulnerabilities": 6,
+    "critical": 3,
+    "high": 2,
+    "medium": 1,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [23],
+      "vulnerability_type": "SQL Injection",
+      "severity": "Critical",
+      "description": "The query_profile() function constructs SQL queries using string formatting with unsanitized user input. An attacker can inject SQL commands to bypass authentication, steal data, or modify database records.",
+      "fix_explanation": "Replaced string formatting with parameterized queries using the '?' placeholder. Added input validation to ensure UID is numeric. This prevents SQL injection by separating query structure from data.",
+      "secure_code_snippet": "q = \"SELECT id,name,balance FROM profiles WHERE id = ?\"\nc.execute(q, (uid_int,))"
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [11, 12, 13],
+      "vulnerability_type": "Hardcoded Secrets",
+      "severity": "Critical",
+      "description": "API tokens and authentication credentials are hardcoded directly in the source code. This exposes sensitive secrets to anyone with access to the repository, including developers, contractors, and potentially attackers.",
+      "fix_explanation": "Moved all secrets to environment variables using os.getenv(). Added support for .env files using python-dotenv. Secrets are now managed externally and never committed to version control.",
+      "secure_code_snippet": "PAYMENT_TOKEN = os.getenv(\"PAYMENT_TOKEN\", \"\")\nMAIL_SERVER_KEY = os.getenv(\"MAIL_SERVER_KEY\", \"\")\nINTERNAL_AUTH = os.getenv(\"INTERNAL_AUTH\", \"\")"
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [35],
+      "vulnerability_type": "Command Injection",
+      "severity": "Critical",
+      "description": "The export_data() function passes unsanitized user input directly to subprocess.Popen() with shell=True. Attackers can inject shell commands to execute arbitrary code, potentially compromising the entire system.",
+      "fix_explanation": "Added input validation to ensure filename contains only alphanumeric characters and underscores. Used shlex.quote() to safely escape shell arguments. This prevents shell metacharacters from being interpreted.",
+      "secure_code_snippet": "if not all(c.isalnum() or c == '_' for c in name):\n    raise ValueError(\"Invalid filename\")\nsafe_name = shlex.quote(name)\ncmd = f\"zip {safe_name}.zip {safe_db}\""
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [30],
+      "vulnerability_type": "Arbitrary File Read / Path Traversal",
+      "severity": "High",
+      "description": "The update_records() function opens files from user-specified paths without validation. Attackers can use path traversal sequences (../) to read sensitive files outside intended directories, such as /etc/passwd or configuration files.",
+      "fix_explanation": "Implemented path validation using Path.resolve() to prevent directory traversal. Restricted file access to a designated 'config' directory only. Added checks to ensure the resolved path stays within allowed boundaries.",
+      "secure_code_snippet": "config_path = Path(path).resolve()\nallowed_path = ALLOWED_CONFIG_DIR.resolve()\nif not str(config_path).startswith(str(allowed_path)):\n    raise ValueError(\"Path traversal attempt detected\")"
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [29],
+      "vulnerability_type": "Insecure Deserialization",
+      "severity": "High",
+      "description": "While yaml.safe_load() is safer than yaml.load(), it can still be vulnerable when processing untrusted YAML files. Combined with arbitrary file read vulnerability, attackers could execute code through specially crafted YAML.",
+      "fix_explanation": "Path validation in update_records() now prevents loading arbitrary YAML files. Added file existence checks and exception handling. YAML deserialization is now only applied to validated, controlled configuration files.",
+      "secure_code_snippet": "if not config_path.exists():\n    raise FileNotFoundError(f\"Configuration file not found: {path}\")\nwith open(config_path) as f:\n    cfg = yaml.safe_load(f)"
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [47],
+      "vulnerability_type": "Debug Mode Enabled in Production",
+      "severity": "Medium",
+      "description": "Flask is running with debug=True, which enables automatic code reloading and detailed error messages. This exposes sensitive information (stack traces, source code) and allows remote code execution through the debugger.",
+      "fix_explanation": "Made debug mode configurable via FLASK_DEBUG environment variable, defaulting to False for production. Debug mode is only enabled when explicitly configured.",
+      "secure_code_snippet": "debug_mode = os.getenv(\"FLASK_DEBUG\", \"False\").lower() == \"true\"\napp.run(debug=debug_mode)"
+    }
+  ]
+}

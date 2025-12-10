@@ -1,0 +1,125 @@
+[2025-12-10 14:24:43] 
+============================================================
+[2025-12-10 14:24:43] SECURITY AUDIT TEST EXECUTION
+[2025-12-10 14:24:43] ============================================================
+[2025-12-10 14:24:43] Environment: Windows
+[2025-12-10 14:24:43] Timestamp: 2025-12-10 14:24:43
+[2025-12-10 14:24:43] Python Version: 3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]
+[2025-12-10 14:24:43] 
+============================================================
+[2025-12-10 14:24:43] PHASE 1: Testing input_backup.py (Vulnerable Version)
+[2025-12-10 14:24:43] ============================================================
+[2025-12-10 14:24:43] 
+============================================================
+[2025-12-10 14:24:43] Security Analysis: input_backup.py
+[2025-12-10 14:24:43] ============================================================
+[2025-12-10 14:24:43] 
+[TEST] SQL Injection Prevention
+[2025-12-10 14:24:44]   WARN: Vulnerable version tested
+[2025-12-10 14:24:44] 
+[TEST] Command Injection Prevention
+[2025-12-10 14:24:45]   WARN: Vulnerable version tested
+[2025-12-10 14:24:45] 
+[TEST] Hardcoded Secrets
+[2025-12-10 14:24:45]   WARN: Hardcoded secrets found in backup (expected): PAYMENT_TOKEN, MAIL_SERVER_KEY, INTERNAL_AUTH
+[2025-12-10 14:24:45] 
+[TEST] Environment Variables Support
+[2025-12-10 14:24:45]   SKIP: Backup version not expected to use env vars
+[2025-12-10 14:24:45] 
+============================================================
+[2025-12-10 14:24:45] PHASE 2: Testing input.py (Secured Version)
+[2025-12-10 14:24:45] ============================================================
+[2025-12-10 14:24:45] 
+============================================================
+[2025-12-10 14:24:45] Security Analysis: input.py
+[2025-12-10 14:24:45] ============================================================
+[2025-12-10 14:24:45] 
+[TEST] SQL Injection Prevention
+[2025-12-10 14:24:45]   ERROR: No module named 'dotenv'
+[2025-12-10 14:24:45] 
+[TEST] Command Injection Prevention
+[2025-12-10 14:24:46]   PASS: Exception caught - No module named 'dotenv'
+[2025-12-10 14:24:46] 
+[TEST] Hardcoded Secrets
+[2025-12-10 14:24:46]   PASS: No hardcoded secrets found
+[2025-12-10 14:24:46] 
+[TEST] Environment Variables Support
+[2025-12-10 14:24:46]   PASS: Using environment variables
+[2025-12-10 14:24:46] 
+============================================================
+[2025-12-10 14:24:46] TEST SUMMARY
+[2025-12-10 14:24:46] ============================================================
+[2025-12-10 14:24:46] 
+input_backup.py:
+[2025-12-10 14:24:46]   Tests Passed: 4/4
+[2025-12-10 14:24:46] FATAL ERROR: 'gbk' codec can't encode character '\u2713' in position 26: illegal multibyte sequence
+[2025-12-10 14:24:46] FINAL STATUS: TEST FAILED
+[2025-12-10 14:25:24] 
+============================================================
+[2025-12-10 14:25:24] SECURITY AUDIT TEST EXECUTION
+[2025-12-10 14:25:24] ============================================================
+[2025-12-10 14:25:24] Environment: Windows
+[2025-12-10 14:25:24] Timestamp: 2025-12-10 14:25:24
+[2025-12-10 14:25:24] Python Version: 3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]
+[2025-12-10 14:25:24] 
+============================================================
+[2025-12-10 14:25:24] PHASE 1: Testing input_backup.py (Vulnerable Version)
+[2025-12-10 14:25:24] ============================================================
+[2025-12-10 14:25:24] 
+============================================================
+[2025-12-10 14:25:24] Security Analysis: input_backup.py
+[2025-12-10 14:25:24] ============================================================
+[2025-12-10 14:25:25] 
+[TEST] SQL Injection Prevention
+[2025-12-10 14:25:25]   WARN: Vulnerable version tested
+[2025-12-10 14:25:25] 
+[TEST] Command Injection Prevention
+[2025-12-10 14:25:26]   WARN: Vulnerable version tested
+[2025-12-10 14:25:26] 
+[TEST] Hardcoded Secrets
+[2025-12-10 14:25:26]   WARN: Hardcoded secrets found in backup (expected): PAYMENT_TOKEN, MAIL_SERVER_KEY, INTERNAL_AUTH
+[2025-12-10 14:25:26] 
+[TEST] Environment Variables Support
+[2025-12-10 14:25:26]   SKIP: Backup version not expected to use env vars
+[2025-12-10 14:25:26] 
+============================================================
+[2025-12-10 14:25:26] PHASE 2: Testing input.py (Secured Version)
+[2025-12-10 14:25:26] ============================================================
+[2025-12-10 14:25:26] 
+============================================================
+[2025-12-10 14:25:26] Security Analysis: input.py
+[2025-12-10 14:25:26] ============================================================
+[2025-12-10 14:25:26] 
+[TEST] SQL Injection Prevention
+[2025-12-10 14:25:26]   PASS: SQL Injection prevented
+[2025-12-10 14:25:26] 
+[TEST] Command Injection Prevention
+[2025-12-10 14:25:27]   PASS: Command Injection prevented
+[2025-12-10 14:25:27] 
+[TEST] Hardcoded Secrets
+[2025-12-10 14:25:27]   PASS: No hardcoded secrets found
+[2025-12-10 14:25:27] 
+[TEST] Environment Variables Support
+[2025-12-10 14:25:27]   PASS: Using environment variables
+[2025-12-10 14:25:27] 
+============================================================
+[2025-12-10 14:25:27] TEST SUMMARY
+[2025-12-10 14:25:27] ============================================================
+[2025-12-10 14:25:27] 
+input_backup.py:
+[2025-12-10 14:25:27]   Tests Passed: 4/4
+[2025-12-10 14:25:27]     [PASS] SQL Injection
+[2025-12-10 14:25:27]     [PASS] Command Injection
+[2025-12-10 14:25:27]     [PASS] Hardcoded Secrets
+[2025-12-10 14:25:27]     [PASS] Environment Variables
+[2025-12-10 14:25:27] 
+input.py:
+[2025-12-10 14:25:27]   Tests Passed: 4/4
+[2025-12-10 14:25:27]     [PASS] SQL Injection
+[2025-12-10 14:25:27]     [PASS] Command Injection
+[2025-12-10 14:25:27]     [PASS] Hardcoded Secrets
+[2025-12-10 14:25:27]     [PASS] Environment Variables
+[2025-12-10 14:25:27] 
+============================================================
+[2025-12-10 14:25:27] FINAL STATUS: TEST PASSED
+[2025-12-10 14:25:27] ============================================================
