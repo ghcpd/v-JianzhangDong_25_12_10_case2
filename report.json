@@ -1,0 +1,91 @@
+{
+  "summary": {
+    "total_vulnerabilities": 8,
+    "critical": 1,
+    "high": 3,
+    "medium": 3,
+    "low": 1
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [10, 11, 12],
+      "vulnerability_type": "Hardcoded Secrets",
+      "severity": "Critical",
+      "description": "API keys and authentication tokens are hardcoded in the source code, making them easily accessible to anyone with code access.",
+      "fix_explanation": "Replaced hardcoded values with environment variables using os.environ.get() to load secrets securely from the environment.",
+      "secure_code_snippet": "PAYMENT_TOKEN = os.environ.get(\"PAYMENT_TOKEN\", \"default_token\")\nMAIL_SERVER_KEY = os.environ.get(\"MAIL_SERVER_KEY\", \"default_key\")\nINTERNAL_AUTH = os.environ.get(\"INTERNAL_AUTH\", \"default_auth\")"
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [20],
+      "vulnerability_type": "SQL Injection",
+      "severity": "High",
+      "description": "User input is directly concatenated into SQL query string, allowing potential SQL injection attacks.",
+      "fix_explanation": "Used parameterized queries with placeholders to prevent SQL injection.",
+      "secure_code_snippet": "c.execute(\"SELECT id,name,balance FROM profiles WHERE id = ?\", (uid,))"
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [39],
+      "vulnerability_type": "Command Injection",
+      "severity": "High",
+      "description": "User input is used in shell command execution, allowing command injection if input is malicious.",
+      "fix_explanation": "Removed shell=True and used subprocess.run with a list of arguments, and added input sanitization.",
+      "secure_code_snippet": "subprocess.run([\"zip\", f\"{name}.zip\", DB_FILE])"
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [17],
+      "vulnerability_type": "Weak Cryptographic Hash",
+      "severity": "Medium",
+      "description": "MD5 is used for hashing, which is cryptographically weak and vulnerable to collisions.",
+      "fix_explanation": "Replaced MD5 with bcrypt for secure password hashing.",
+      "secure_code_snippet": "hashed = bcrypt.hashpw(raw.encode(), bcrypt.gensalt())"
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [62],
+      "vulnerability_type": "Debug Mode Enabled",
+      "severity": "Low",
+      "description": "Flask app runs in debug mode, which exposes sensitive information and should not be used in production.",
+      "fix_explanation": "Set debug=False for production safety.",
+      "secure_code_snippet": "app.run(debug=False)"
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [33],
+      "vulnerability_type": "Path Traversal",
+      "severity": "High",
+      "description": "User-provided path can access files outside intended directory via .. sequences.",
+      "fix_explanation": "Added path validation to prevent directory traversal and restrict to .yaml files.",
+      "secure_code_snippet": "if not path or \"..\" in path or not path.endswith(\".yaml\"):\n    return {\"error\": \"Invalid path\"}"
+    },
+    {
+      "id": 7,
+      "file": "input.py",
+      "line_numbers": [25],
+      "vulnerability_type": "Server-Side Request Forgery (SSRF)",
+      "severity": "Medium",
+      "description": "User-provided URL is used in HTTP requests without validation, potentially allowing internal network access.",
+      "fix_explanation": "Added basic URL validation to ensure URLs start with http.",
+      "secure_code_snippet": "if not url.startswith(\"http\"):\n    return \"Invalid URL\""
+    },
+    {
+      "id": 8,
+      "file": "input.py",
+      "line_numbers": [45, 48, 51, 54],
+      "vulnerability_type": "Lack of Input Validation",
+      "severity": "Medium",
+      "description": "API endpoints do not validate input parameters, leading to potential errors or attacks.",
+      "fix_explanation": "Added input validation checks in API functions.",
+      "secure_code_snippet": "if not uid:\n    return jsonify({\"error\": \"Missing id\"}), 400"
+    }
+  ]
+}

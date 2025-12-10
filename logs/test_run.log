@@ -1,0 +1,282 @@
+[2025-12-10 14:54:04] Starting auto test
+[2025-12-10 14:54:04] Testing input_backup.py
+[2025-12-10 14:54:47] Starting auto test
+[2025-12-10 14:54:47] Testing input_backup.py
+[2025-12-10 14:55:57] Starting auto test
+[2025-12-10 14:55:58] Testing input_backup.py
+[2025-12-10 14:56:32] Starting auto test
+[2025-12-10 14:56:32] Testing input_backup.py
+[2025-12-10 14:57:03] Starting auto test
+[2025-12-10 14:57:03] Testing input_backup.py
+[2025-12-10 14:57:56] Starting auto test
+[2025-12-10 14:57:56] Testing input_backup.py
+[2025-12-10 14:59:15] Starting auto test
+[2025-12-10 14:59:15] Testing input_backup.py
+[2025-12-10 14:59:20] App started successfully
+[2025-12-10 14:59:20] Status for input_backup.py: TEST PASSED
+[2025-12-10 14:59:46] Starting auto test
+[2025-12-10 14:59:46] Testing input_backup.py
+[2025-12-10 14:59:51] App started successfully
+[2025-12-10 14:59:51] Status for input_backup.py: TEST PASSED
+[2025-12-10 15:00:48] Starting auto test
+[2025-12-10 15:00:48] Testing input_backup.py
+[2025-12-10 15:00:53] App started successfully
+[2025-12-10 15:00:53] Status for input_backup.py: TEST PASSED
+[2025-12-10 15:00:53] Testing input.py
+[2025-12-10 15:00:58] App started successfully
+[2025-12-10 15:00:58] Status for input.py: TEST PASSED
+[2025-12-10 15:00:58] Overall: TEST PASSED
+[2025-12-10 15:03:23] Starting auto test
+[2025-12-10 15:03:23] Testing input_backup.py
+[2025-12-10 15:03:28] App started successfully
+[2025-12-10 15:03:28] Running security tests for input_backup.py
+[2025-12-10 15:03:28] Profile endpoint failed for input_backup.py
+[2025-12-10 15:03:28] Config endpoint failed for input_backup.py
+[2025-12-10 15:03:28] Status for input_backup.py: TEST FAILED
+[2025-12-10 15:03:28] Testing input.py
+[2025-12-10 15:03:33] App started successfully
+[2025-12-10 15:03:33] Running security tests for input.py
+[2025-12-10 15:03:33] Profile endpoint failed for input.py
+[2025-12-10 15:03:33] Config endpoint failed for input.py
+[2025-12-10 15:03:33] Status for input.py: TEST FAILED
+[2025-12-10 15:03:33] Overall: TEST FAILED
+[2025-12-10 15:04:01] Starting auto test
+[2025-12-10 15:04:01] Testing input_backup.py
+[2025-12-10 15:04:06] App started successfully
+[2025-12-10 15:04:06] Running security tests for input_backup.py
+[2025-12-10 15:04:06] SQL Injection test passed for input_backup.py
+[2025-12-10 15:04:06] Config endpoint failed for input_backup.py
+[2025-12-10 15:04:06] Status for input_backup.py: TEST FAILED
+[2025-12-10 15:04:06] Testing input.py
+[2025-12-10 15:04:11] App started successfully
+[2025-12-10 15:04:11] Running security tests for input.py
+[2025-12-10 15:04:11] SQL Injection vulnerability detected in input.py
+[2025-12-10 15:04:12] Config endpoint failed for input.py
+[2025-12-10 15:04:12] Status for input.py: TEST FAILED
+[2025-12-10 15:04:12] Overall: TEST FAILED
+[2025-12-10 15:04:55] Starting auto test
+[2025-12-10 15:04:55] Testing input_backup.py
+[2025-12-10 15:05:00] App started successfully
+[2025-12-10 15:05:00] Running security tests for input_backup.py
+[2025-12-10 15:05:00] SQL Injection vulnerability detected in input_backup.py
+[2025-12-10 15:05:00] Config endpoint failed for input_backup.py
+[2025-12-10 15:05:00] Status for input_backup.py: TEST FAILED
+[2025-12-10 15:05:00] Testing input.py
+[2025-12-10 15:05:05] App started successfully
+[2025-12-10 15:05:05] Running security tests for input.py
+[2025-12-10 15:05:05] SQL Injection vulnerability detected in input.py
+[2025-12-10 15:05:05] Config endpoint failed for input.py
+[2025-12-10 15:05:05] Status for input.py: TEST FAILED
+[2025-12-10 15:05:05] Overall: TEST FAILED
+[2025-12-10 15:05:35] Starting auto test
+[2025-12-10 15:05:36] Testing input_backup.py
+[2025-12-10 15:05:41] App started successfully
+[2025-12-10 15:05:41] Running security tests for input_backup.py
+[2025-12-10 15:05:41] Response status: 200
+[2025-12-10 15:05:41] Data length: 5
+[2025-12-10 15:05:41] SQL Injection vulnerability detected in input_backup.py
+[2025-12-10 15:05:41] Config endpoint failed for input_backup.py
+[2025-12-10 15:05:41] Status for input_backup.py: TEST FAILED
+[2025-12-10 15:05:41] Testing input.py
+[2025-12-10 15:05:46] App started successfully
+[2025-12-10 15:05:46] Running security tests for input.py
+[2025-12-10 15:05:46] Response status: 200
+[2025-12-10 15:05:46] Data length: 6
+[2025-12-10 15:05:46] SQL Injection vulnerability detected in input.py
+[2025-12-10 15:05:46] Config endpoint failed for input.py
+[2025-12-10 15:05:46] Status for input.py: TEST FAILED
+[2025-12-10 15:05:46] Overall: TEST FAILED
+[2025-12-10 15:06:32] Starting auto test
+[2025-12-10 15:06:32] Testing input_backup.py
+[2025-12-10 15:06:37] App started successfully
+[2025-12-10 15:06:37] Running security tests for input_backup.py
+[2025-12-10 15:06:37] Response status: 200
+[2025-12-10 15:06:37] Response text start: [
+  [
+    1,
+    "test",
+    100.0
+  ],
+  [
+    1,
+    "test",
+    100.0
+  ],
+  [
+    1,
+    "test",
+[2025-12-10 15:06:37] Data: [[1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0]]
+[2025-12-10 15:06:37] SQL Injection vulnerability detected in input_backup.py
+[2025-12-10 15:06:37] Config endpoint failed for input_backup.py
+[2025-12-10 15:06:37] Status for input_backup.py: TEST FAILED
+[2025-12-10 15:06:37] Testing input.py
+[2025-12-10 15:06:42] App started successfully
+[2025-12-10 15:06:42] Running security tests for input.py
+[2025-12-10 15:06:42] Response status: 200
+[2025-12-10 15:06:42] Response text start: [
+  [
+    1,
+    "test",
+    100.0
+  ],
+  [
+    1,
+    "test",
+    100.0
+  ],
+  [
+    1,
+    "test",
+[2025-12-10 15:06:42] Data: [[1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0]]
+[2025-12-10 15:06:42] SQL Injection vulnerability detected in input.py
+[2025-12-10 15:06:42] Config endpoint failed for input.py
+[2025-12-10 15:06:42] Status for input.py: TEST FAILED
+[2025-12-10 15:06:42] Overall: TEST FAILED
+[2025-12-10 15:07:52] Starting auto test
+[2025-12-10 15:07:52] Testing input_backup.py
+[2025-12-10 15:07:57] App started successfully
+[2025-12-10 15:07:57] Running security tests for input_backup.py
+[2025-12-10 15:07:57] Response status: 200
+[2025-12-10 15:07:57] Response text start: [
+  [
+    1,
+    "test",
+    100.0
+  ],
+  [
+    1,
+    "test",
+    100.0
+  ],
+  [
+    1,
+    "test",
+[2025-12-10 15:07:57] Data: [[1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0]]
+[2025-12-10 15:07:57] SQL Injection vulnerability detected in input_backup.py
+[2025-12-10 15:07:57] Config endpoint failed for input_backup.py
+[2025-12-10 15:07:57] Status for input_backup.py: TEST FAILED
+[2025-12-10 15:07:57] Testing input.py
+[2025-12-10 15:08:02] App started successfully
+[2025-12-10 15:08:02] Running security tests for input.py
+[2025-12-10 15:08:02] Response status: 200
+[2025-12-10 15:08:02] Response text start: [
+  [
+    1,
+    "test",
+    100.0
+  ],
+  [
+    1,
+    "test",
+    100.0
+  ],
+  [
+    1,
+    "test",
+[2025-12-10 15:08:02] Data: [[1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0], [1, 'test', 100.0]]
+[2025-12-10 15:08:02] SQL Injection vulnerability detected in input.py
+[2025-12-10 15:08:02] Config endpoint failed for input.py
+[2025-12-10 15:08:02] Status for input.py: TEST FAILED
+[2025-12-10 15:08:02] Overall: TEST FAILED
+[2025-12-10 15:08:32] Starting auto test
+[2025-12-10 15:08:32] Testing input_backup.py
+[2025-12-10 15:08:37] App started successfully
+[2025-12-10 15:08:37] Running security tests for input_backup.py
+[2025-12-10 15:08:37] Response status: 200
+[2025-12-10 15:08:37] Response text start: [
+  [
+    1,
+    "test",
+    100.0
+  ]
+]
+
+[2025-12-10 15:08:37] Data: [[1, 'test', 100.0]]
+[2025-12-10 15:08:37] SQL Injection vulnerability detected in input_backup.py
+[2025-12-10 15:08:37] Config endpoint failed for input_backup.py
+[2025-12-10 15:08:37] Status for input_backup.py: TEST FAILED
+[2025-12-10 15:08:37] Testing input.py
+[2025-12-10 15:08:42] App started successfully
+[2025-12-10 15:08:42] Running security tests for input.py
+[2025-12-10 15:08:42] Response status: 200
+[2025-12-10 15:08:42] Response text start: [
+  [
+    1,
+    "test",
+    100.0
+  ]
+]
+
+[2025-12-10 15:08:42] Data: [[1, 'test', 100.0]]
+[2025-12-10 15:08:42] SQL Injection vulnerability detected in input.py
+[2025-12-10 15:08:42] Config endpoint failed for input.py
+[2025-12-10 15:08:42] Status for input.py: TEST FAILED
+[2025-12-10 15:08:42] Overall: TEST FAILED
+[2025-12-10 15:09:21] Starting auto test
+[2025-12-10 15:09:21] Testing input_backup.py
+[2025-12-10 15:09:26] App started successfully
+[2025-12-10 15:09:26] Running security tests for input_backup.py
+[2025-12-10 15:09:26] Response status: 200
+[2025-12-10 15:09:26] Response text start: [
+  [
+    "1",
+    "test",
+    100.0
+  ]
+]
+
+[2025-12-10 15:09:26] Data: [['1', 'test', 100.0]]
+[2025-12-10 15:09:26] SQL Injection vulnerability detected in input_backup.py
+[2025-12-10 15:09:26] Config endpoint failed for input_backup.py
+[2025-12-10 15:09:26] Status for input_backup.py: TEST FAILED
+[2025-12-10 15:09:26] Testing input.py
+[2025-12-10 15:09:31] App started successfully
+[2025-12-10 15:09:31] Running security tests for input.py
+[2025-12-10 15:09:31] Response status: 200
+[2025-12-10 15:09:31] Response text start: [
+  [
+    "1",
+    "test",
+    100.0
+  ]
+]
+
+[2025-12-10 15:09:31] Data: [['1', 'test', 100.0]]
+[2025-12-10 15:09:31] SQL Injection vulnerability detected in input.py
+[2025-12-10 15:09:31] Config endpoint failed for input.py
+[2025-12-10 15:09:31] Status for input.py: TEST FAILED
+[2025-12-10 15:09:31] Overall: TEST FAILED
+[2025-12-10 15:10:49] Starting auto test
+[2025-12-10 15:10:49] Testing input_backup.py
+[2025-12-10 15:10:54] App started successfully
+[2025-12-10 15:10:54] Running security tests for input_backup.py
+[2025-12-10 15:10:54] Response status: 200
+[2025-12-10 15:10:54] Response text start: [
+  [
+    "1",
+    "test",
+    100.0
+  ]
+]
+
+[2025-12-10 15:10:54] Data: [['1', 'test', 100.0]]
+[2025-12-10 15:10:54] SQL Injection vulnerability detected in input_backup.py
+[2025-12-10 15:10:54] Config endpoint failed for input_backup.py
+[2025-12-10 15:10:54] Status for input_backup.py: TEST FAILED
+[2025-12-10 15:10:54] Testing input.py
+[2025-12-10 15:10:59] App started successfully
+[2025-12-10 15:10:59] Running security tests for input.py
+[2025-12-10 15:10:59] Response status: 200
+[2025-12-10 15:10:59] Response text start: [
+  [
+    "1",
+    "test",
+    100.0
+  ]
+]
+
+[2025-12-10 15:10:59] Data: [['1', 'test', 100.0]]
+[2025-12-10 15:10:59] SQL Injection vulnerability detected in input.py
+[2025-12-10 15:10:59] Config endpoint failed for input.py
+[2025-12-10 15:10:59] Status for input.py: TEST FAILED
+[2025-12-10 15:10:59] Overall: TEST FAILED
