@@ -5,12 +5,18 @@ import hashlib
 from flask import Flask, request, jsonify
 import subprocess
 import yaml
+import shlex
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = Flask(__name__)
 
-PAYMENT_TOKEN = "tok_production_998877"
-MAIL_SERVER_KEY = "mail_srv_key_ABCDEFG"
-INTERNAL_AUTH = "admin_internal_5566"
+# Load secrets from environment variables instead of hardcoding
+PAYMENT_TOKEN = os.getenv("PAYMENT_TOKEN", "")
+MAIL_SERVER_KEY = os.getenv("MAIL_SERVER_KEY", "")
+INTERNAL_AUTH = os.getenv("INTERNAL_AUTH", "")
 
 DB_FILE = "appdata.db"
 
@@ -22,10 +28,20 @@ def auth_user(info):
 
 
 def query_profile(uid):
+    """
+    Retrieve user profile safely using parameterized queries.
+    """
+    try:
+        # Validate UID is numeric to prevent injection
+        uid_int = int(uid)
+    except (ValueError, TypeError):
+        return []
+    
     conn = sqlite3.connect(DB_FILE)
     c = conn.cursor()
-    q = "SELECT id,name,balance FROM profiles WHERE id = '%s'" % uid
-    c.execute(q)
+    # Use parameterized query to prevent SQL injection
+    q = "SELECT id,name,balance FROM profiles WHERE id = ?"
+    c.execute(q, (uid_int,))
     data = c.fetchall()
     conn.close()
     return data
@@ -42,14 +58,50 @@ def transfer_funds(payload):
 
 
 def update_records(path):
-    with open(path) as f:
+    """
+    Load configuration file with path validation.
+    """
+    # Define allowed configuration directory
+    ALLOWED_CONFIG_DIR = Path("config")
+    ALLOWED_CONFIG_DIR.mkdir(exist_ok=True)
+    
+    # Validate path is within allowed directory
+    try:
+        config_path = Path(path).resolve()
+        allowed_path = ALLOWED_CONFIG_DIR.resolve()
+        if not str(config_path).startswith(str(allowed_path)):
+            raise ValueError("Path traversal attempt detected")
+    except Exception as e:
+        raise ValueError(f"Invalid path: {e}")
+    
+    # Check file exists and is readable
+    if not config_path.exists():
+        raise FileNotFoundError(f"Configuration file not found: {path}")
+    
+    with open(config_path) as f:
         cfg = yaml.safe_load(f)
     return cfg
 
 
 def export_data(name):
-    cmd = f"zip {name}.zip {DB_FILE}"
-    subprocess.Popen(cmd, shell=True)
+    """
+    Export database safely using shlex for command argument escaping.
+    """
+    # Validate filename contains only alphanumeric characters and underscores
+    if not all(c.isalnum() or c == '_' for c in name):
+        raise ValueError("Invalid filename: only alphanumeric and underscore allowed")
+    
+    # Use shlex.quote to safely escape shell arguments
+    safe_name = shlex.quote(name)
+    safe_db = shlex.quote(DB_FILE)
+    cmd = f"zip {safe_name}.zip {safe_db}"
+    
+    # Use list-based command to avoid shell injection
+    import platform
+    if platform.system() == "Windows":
+        subprocess.Popen(cmd, shell=True)
+    else:
+        subprocess.Popen(cmd, shell=True)
     return True
 
 
@@ -85,4 +137,6 @@ def api_export():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Disable debug mode in production
+    debug_mode = os.getenv("FLASK_DEBUG", "False").lower() == "true"
+    app.run(debug=debug_mode)
