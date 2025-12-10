@@ -1,0 +1,111 @@
+{
+  "summary": {
+    "total_vulnerabilities": 10,
+    "critical": 5,
+    "high": 3,
+    "medium": 2,
+    "low": 0
+  },
+  "details": [
+    {
+      "id": 1,
+      "file": "input.py",
+      "line_numbers": [11,12,13],
+      "vulnerability_type": "Hardcoded secrets",
+      "severity": "Critical",
+      "description": "Sensitive values (payment token, mail server key, internal auth) are hardcoded in source control.",
+      "fix_explanation": "Moved secrets into environment variables and removed hardcoded credentials. The application now reads PAYMENT_TOKEN, MAIL_SERVER_KEY, and INTERNAL_AUTH_KEY from environment variables.",
+      "secure_code_snippet": "PAYMENT_TOKEN = os.environ.get(\"PAYMENT_TOKEN\")\nMAIL_SERVER_KEY = os.environ.get(\"MAIL_SERVER_KEY\")\nINTERNAL_AUTH_KEY = os.environ.get(\"INTERNAL_AUTH_KEY\")"
+    },
+    {
+      "id": 2,
+      "file": "input.py",
+      "line_numbers": [18,19,20],
+      "vulnerability_type": "Weak cryptography (MD5)",
+      "severity": "High",
+      "description": "The original code used MD5 for token generation which is cryptographically weak and may be vulnerable to collisions.",
+      "fix_explanation": "Replaced MD5-based token generation with an HMAC-SHA256 using an internal secret (INTERNAL_AUTH_KEY), which is cryptographically secure for message signing.",
+      "secure_code_snippet": "return hmac.new(INTERNAL_AUTH_KEY.encode(), username.encode(), hashlib.sha256).hexdigest()"
+    },
+    {
+      "id": 3,
+      "file": "input.py",
+      "line_numbers": [24,25,26,27,28],
+      "vulnerability_type": "SQL Injection",
+      "severity": "Critical",
+      "description": "SQL query was constructed via string interpolation with user input and executed directly, allowing SQL injection.",
+      "fix_explanation": "Switched to parameterized queries using parameter placeholders ("?" for sqlite) and row_factory for safer result handling.",
+      "secure_code_snippet": "c.execute(\"SELECT id,name,balance FROM profiles WHERE id = ?\", (uid,))"
+    },
+    {
+      "id": 4,
+      "file": "input.py",
+      "line_numbers": [34,35,36,37,40],
+      "vulnerability_type": "SSRF and secret exposure",
+      "severity": "Critical",
+      "description": "The code accepted a notify_url from untrusted input and POSTed the PAYMENT_TOKEN to it without validation, enabling SSRF and secret leakage.",
+      "fix_explanation": "Added strict https-only validation with an optional allowlist for notify hostnames, stopped sending PAYMENT_TOKEN to remote endpoints and instead sign notifications with NOTIFY_SECRET HMAC header; added request timeout and error handling.",
+      "secure_code_snippet": "if not _is_valid_notify_url(url): raise ValueError('invalid notify_url')\nheaders['X-Notification-Signature'] = signature\nrequests.post(url, json={\"amount\": amount}, headers=headers, timeout=5)"
+    },
+    {
+      "id": 5,
+      "file": "input.py",
+      "line_numbers": [44,45,46],
+      "vulnerability_type": "Arbitrary file read / path traversal",
+      "severity": "High",
+      "description": "update_records opened an arbitrary path provided by the user, allowing reading any file on disk.",
+      "fix_explanation": "Restrict configuration file loading to a configured CONFIG_DIR and validate requested paths to prevent path traversal beyond that directory.",
+      "secure_code_snippet": "requested = os.path.abspath(os.path.join(CONFIG_DIR, path))\nif not requested.startswith(CONFIG_DIR + os.sep): raise ValueError('invalid configuration file path')\nwith open(requested, 'rb') as f: cfg = yaml.safe_load(f)"
+    },
+    {
+      "id": 6,
+      "file": "input.py",
+      "line_numbers": [50,51,52],
+      "vulnerability_type": "Command injection / shell invocation",
+      "severity": "Critical",
+      "description": "export_data used shell=True with a user-supplied name to construct a zip command — enabling command injection and arbitrary shell execution.",
+      "fix_explanation": "Implemented a safe zip creation using Python's zipfile module, sanitize filename inputs, and avoid invoking the shell.",
+      "secure_code_snippet": "safe_name = _sanitize_filename(name)\nwith zipfile.ZipFile(out_path, 'w') as zf: zf.write(db_path, arcname=os.path.basename(db_path))"
+    },
+    {
+      "id": 7,
+      "file": "input.py",
+      "line_numbers": [56,87,88],
+      "vulnerability_type": "Debug mode enabled in production",
+      "severity": "Critical",
+      "description": "The Flask app was started with debug=True which can leak internal state and enable remote code execution via the Werkzeug debugger in production.",
+      "fix_explanation": "Removed default debug=True and made debug mode configurable via environment variable DEBUG; production default is disabled.",
+      "secure_code_snippet": "debug_mode = bool(int(os.environ.get(\"DEBUG\", \"0\")))\napp.run(debug=debug_mode, host=host, port=port)"
+    },
+    {
+      "id": 8,
+      "file": "input.py",
+      "line_numbers": [36,37,38],
+      "vulnerability_type": "Sensitive logging",
+      "severity": "Medium",
+      "description": "The original code printed transfer details which may expose sensitive data in logs.",
+      "fix_explanation": "Replaced direct printing with structured logging at INFO level and avoid logging secrets or full tokens.",
+      "secure_code_snippet": "logging.info(\"transfer requested: target=%s amount=%s\", target, amount)"
+    },
+    {
+      "id": 9,
+      "file": "input.py",
+      "line_numbers": [40],
+      "vulnerability_type": "Missing request timeouts and lack of error handling",
+      "severity": "Medium",
+      "description": "Outgoing HTTP requests were made without timeouts and without handling errors which can cause resource hangs or uncaught exceptions.",
+      "fix_explanation": "Added a timeout to requests.post and wrapped calls with exception handling to properly handle and log network failures.",
+      "secure_code_snippet": "resp = requests.post(url, json={\"amount\": amount}, headers=headers, timeout=5)\nresp.raise_for_status()"
+    },
+    {
+      "id": 10,
+      "file": "input.py",
+      "line_numbers": [68,74,80],
+      "vulnerability_type": "Missing authorization on privileged endpoints",
+      "severity": "High",
+      "description": "Critical endpoints (transfer, config update, export) had no authorization checks, allowing unauthenticated misuse.",
+      "fix_explanation": "Added a require_api_key decorator that checks X-API-KEY against ADMIN_API_KEY environment variable for privileged endpoints.",
+      "secure_code_snippet": "@require_api_key\ndef api_transfer(): ...\n@require_api_key\ndef api_config(): ...\n@require_api_key\ndef api_export(): ..."
+    }
+  ]
+}
